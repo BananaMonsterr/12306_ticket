@@ -1,0 +1,5 @@
+.cursor/mcp.json
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
