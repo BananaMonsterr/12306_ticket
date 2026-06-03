@@ -4,11 +4,17 @@
 
 ## 功能
 
-- 查询直达列车余票（支持席别、车次类型、时间范围筛选）
-- 查询中转方案（同车换乘 / 异站换乘）
-- 查询列车经停站时刻表
-- 解析相对日期（明天、下周三等）
-- 按用户指定席别（如仅二等座）格式化输出
+对应 [12306-mcp](https://github.com/Joooook/12306-mcp) 全部 8 个 MCP 工具：
+
+| 功能 | MCP 工具 | 状态 |
+|------|---------|------|
+| 直达余票查询 | `get-tickets` | ✅ |
+| 车次类型/时间筛选 | `trainFilterFlags` 等 | ✅ |
+| 中转换乘查询 | `get-interline-tickets` | ✅ |
+| 经停站查询 | `get-train-route-stations` | ✅ |
+| 车站编码解析 | 4 个基础工具 | ✅ |
+| 相对日期解析 | `get-current-date` | ✅ |
+| 席别过滤输出 | Skill 层格式化 | ✅ |
 
 ## 快速开始
 
@@ -27,7 +33,7 @@
 }
 ```
 
-也可使用 SSE 远程 MCP（见 `.cursor/mcp.json.example`）。配置后重启 Cursor，在 **Settings → Tools & MCP** 确认服务为绿色在线。
+也支持 HTTP / Docker 部署，见 [`.cursor/mcp-deploy.md`](.cursor/mcp-deploy.md)。配置后重启 Cursor，在 **Settings → Tools & MCP** 确认服务为绿色在线。
 
 ### 2. 使用 Skill
 
@@ -47,10 +53,12 @@
 │   ├── mcp.json.example      # MCP 配置示例（不含密钥）
 │   └── skills/
 │       └── 12306-ticket/
-│           ├── SKILL.md      # 主 Skill 指令
-│           ├── reference.md  # MCP 工具 API 参考
-│           └── examples.md   # 查询示例
-├── CONTRIBUTING.md           # 维护指南
+│           ├── SKILL.md          # 主 Skill 指令
+│           ├── reference.md      # MCP 工具 API 完整参考
+│           ├── architecture.md   # 服务架构与数据流
+│           └── examples.md       # 8 个端到端查询示例
+│   └── mcp-deploy.md             # MCP 部署方式（npx/HTTP/Docker）
+├── CONTRIBUTING.md               # 维护指南
 └── README.md
 ```
 
